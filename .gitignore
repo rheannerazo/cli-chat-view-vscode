@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.vsix
+.codex-tmp/
+*.log
+.env
+.env.*
+coverage/
+.screenshots/
+*-qa.png

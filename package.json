@@ -1,0 +1,95 @@
+{
+  "name": "codex-cli-chat",
+  "displayName": "CLI Chat View",
+  "description": "A novice-friendly, unofficial VS Code chat interface that interoperates with the installed Codex CLI.",
+  "version": "0.1.0",
+  "publisher": "rheanne-local",
+  "private": true,
+  "license": "MIT",
+  "author": "Rheanne Razo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rheannerazo/cli-chat-view-vscode.git"
+  },
+  "homepage": "https://github.com/rheannerazo/cli-chat-view-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/rheannerazo/cli-chat-view-vscode/issues"
+  },
+  "keywords": [
+    "codex",
+    "codex-cli",
+    "openai",
+    "chat",
+    "vscode"
+  ],
+  "engines": {
+    "vscode": "^1.135.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:codexCliChat.open",
+    "onCommand:codexCliChat.reconnect"
+  ],
+  "main": "./src/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "CLI Chat View starts the installed Codex CLI and is available only in folders you trust."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "codexCliChat.open",
+        "title": "Open CLI Chat View"
+      },
+      {
+        "command": "codexCliChat.reconnect",
+        "title": "Reconnect CLI Chat View"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codexCliChat.open",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c"
+      }
+    ],
+    "configuration": {
+      "title": "CLI Chat View",
+      "properties": {
+        "codexCliChat.openOnStartup": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Open CLI Chat View when this VS Code window starts."
+        },
+        "codexCliChat.codexPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Optional absolute path to the Codex CLI executable (codex.exe on Windows). Leave empty to search PATH automatically."
+        },
+        "codexCliChat.historyLimit": {
+          "type": "number",
+          "default": 150,
+          "minimum": 10,
+          "maximum": 500,
+          "scope": "resource",
+          "description": "Maximum number of previous Codex chats to show."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "smoke": "node scripts/smoke-app-server.js",
+    "package": "vsce package --no-dependencies --out dist/cli-chat-view-0.1.0.vsix"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "3.9.2"
+  }
+}

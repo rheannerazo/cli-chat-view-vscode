@@ -1,0 +1,17 @@
+.codex-tmp/**
+.github/**
+.gitattributes
+.gitignore
+CONTRIBUTING.md
+SECURITY.md
+dist/**
+scripts/**
+test/**
+*.vsix
+node_modules/**
+.env
+.env.*
+coverage/**
+*.log
+.screenshots/**
+*-qa.png
